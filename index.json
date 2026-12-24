@@ -2581,8 +2581,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "versions": [
+        {
+          "version": "1.2.1",
+          "path": "plugins/tasks/google/1.2.1/plugin.js",
+          "sha256": "cb3f28fe6b982526f499ecc2b32a0adfae99d0908cf59e9c805e5f17c1e2c5d6",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/google/README.md",
+            "sha256": "9e53b5ba9cdcb1d4eb02c2cd4a3d6ad22eccdcfed733a1c88f821cf50f54516f",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/google/README.zh-CN.md",
+                "sha256": "90d408a96c1536a2369521bd05cb70a6f16a833e13cf754e0c238191564bb856"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/google/1.2.1/CHANGELOG.md",
+            "sha256": "14fb910380749c065541cfb44651d7e0055c046cd25d6378c31b27ecda1aa990",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/google/1.2.1/CHANGELOG.zh-CN.md",
+                "sha256": "430de329932138c60ac9f5be3dc19321bb9cc0d4abb05d810ee993566f02da83"
+              }
+            }
+          }
+        },
         {
           "version": "1.2.0",
           "path": "plugins/tasks/google/1.2.0/plugin.js",
