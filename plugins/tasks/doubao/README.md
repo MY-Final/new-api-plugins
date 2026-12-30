@@ -26,7 +26,7 @@ Generates videos with Doubao Seedance and images with Doubao Seedream on Volceng
 | `GET /api/v3/contents/generations/tasks/{task_id}` | Reads a video task. | Seedance models |
 | `POST /api/v3/images/generations` | Creates images with Ark's own body. With `stream: true` the images stream back as Ark sends them. | Seedream models |
 
-The Seedance models are `doubao-seedance-1-0-pro-250528`, `doubao-seedance-1-0-lite-t2v`, `doubao-seedance-1-0-lite-i2v`, `doubao-seedance-1-5-pro-251215`, `doubao-seedance-2-0-260128`, `doubao-seedance-2-0-fast-260128`, `doubao-seedance-2-0-mini-260615` and `doubao-seedance-2-5-260628`.
+The Seedance models are `doubao-seedance-1-0-pro-250528`, `doubao-seedance-1-0-lite-t2v`, `doubao-seedance-1-0-lite-i2v`, `doubao-seedance-1-5-pro-251215`, `doubao-seedance-2-0-260128`, `doubao-seedance-2-0-fast-260128`, `doubao-seedance-2-0-mini-260615`, `doubao-seedance-2-5-260628`, `doubao-seedance-2-5-flash-261115`, `doubao-seedance-2-6-261215` and `doubao-seedance-2-6-flash-261215`.
 The Seedream models are `doubao-seedream-5-5-261028`, `doubao-seedream-5-0-pro-260628`, `doubao-seedream-5-0-flash-260915`, `doubao-seedream-5-0-lite-260128`, `doubao-seedream-5-0-260128`, `doubao-seedream-4-5-251128` and `doubao-seedream-4-0-250828`.
 
 To reuse a draft on `/v1/videos`, add `{"type":"draft_task","draft_task":{"id":"<gateway_task_id>"}}` to `metadata.content`. Use the task ID returned by the gateway. The request runs on the draft's original channel. In a multipart request, send `metadata` as a JSON string.
@@ -73,8 +73,8 @@ curl -o video.mp4 https://your-gateway.example.com/v1/videos/{task_id}/content \
 
 ## Limits
 
-- Seedance 1.0, 1.5 pro and 2.5 make `480p`, `720p` and `1080p`. Seedance 2.0 adds `4k`. Seedance 2.0 fast and mini make `480p` and `720p`. Other resolutions are refused.
-- A duration of `-1` lets Seedance 1.5 pro, 2.0 and 2.5 choose the length.
+- Seedance 1.0, 1.5 pro, 2.5 and 2.6 flash make `480p`, `720p` and `1080p`. Seedance 2.0 adds `4k`. Seedance 2.6 makes `720p`, `1080p` and `4k`. Seedance 2.0 fast, 2.0 mini and 2.5 flash make `480p` and `720p`. Other resolutions are refused.
+- A duration of `-1` lets Seedance 1.5 pro, 2.0, 2.5 and 2.6 choose the length.
 - `/v1/videos` takes references as URLs. File uploads are refused.
 - On the OpenAI Images API, `n` is 1. Use `sequential_image_generation` for several images. Streaming and `mask` are unavailable there.
 - A transparent background (`background: "transparent"`) on Seedream 5.0 pro and flash needs exactly one reference image. Seedream 5.5 has no such rule and also takes `background: "auto"`. Transparent images cannot use `output_format: "jpeg"`.

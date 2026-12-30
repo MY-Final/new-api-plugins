@@ -1403,7 +1403,10 @@
             "doubao-seedance-2-0-260128",
             "doubao-seedance-2-0-fast-260128",
             "doubao-seedance-2-0-mini-260615",
-            "doubao-seedance-2-5-260628"
+            "doubao-seedance-2-5-260628",
+            "doubao-seedance-2-5-flash-261115",
+            "doubao-seedance-2-6-261215",
+            "doubao-seedance-2-6-flash-261215"
           ]
         },
         {
@@ -1778,7 +1781,8 @@
         {
           "models": [
             "doubao-seedance-2-0-fast-260128",
-            "doubao-seedance-2-0-mini-260615"
+            "doubao-seedance-2-0-mini-260615",
+            "doubao-seedance-2-5-flash-261115"
           ],
           "schema": {
             "resolution": {
@@ -1859,7 +1863,8 @@
         },
         {
           "models": [
-            "doubao-seedance-2-5-260628"
+            "doubao-seedance-2-5-260628",
+            "doubao-seedance-2-6-flash-261215"
           ],
           "schema": {
             "resolution": {
@@ -1953,7 +1958,224 @@
         },
         {
           "models": [
-            "doubao-seedream-5-5-261028",
+            "doubao-seedance-2-6-261215"
+          ],
+          "schema": {
+            "resolution": {
+              "enum": [
+                "720p",
+                "1080p",
+                "4k"
+              ],
+              "description": {
+                "en": "Output video resolution",
+                "zh": "输出视频分辨率"
+              },
+              "enumLabels": {
+                "1080p": {
+                  "en": "1080p",
+                  "zh": "1080p"
+                },
+                "4k": {
+                  "en": "4k",
+                  "zh": "4k"
+                },
+                "720p": {
+                  "en": "720p",
+                  "zh": "720p"
+                }
+              }
+            },
+            "tokens": {
+              "type": "number",
+              "unit": "token",
+              "description": {
+                "en": "Billing token unit price",
+                "zh": "计费 Token 单价"
+              }
+            },
+            "video_input": {
+              "enum": [
+                "none",
+                "video"
+              ],
+              "description": {
+                "en": "Reference video input",
+                "zh": "参考视频输入"
+              },
+              "enumLabels": {
+                "none": {
+                  "en": "No reference video",
+                  "zh": "无参考视频"
+                },
+                "video": {
+                  "en": "With reference video",
+                  "zh": "有参考视频"
+                }
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "720p · 5s",
+              "facts": {
+                "resolution": "720p",
+                "tokens": 108000,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "1080p · 5s",
+              "facts": {
+                "resolution": "1080p",
+                "tokens": 243000,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "4k · 5s",
+              "facts": {
+                "resolution": "4k",
+                "tokens": 972000,
+                "video_input": "none"
+              }
+            },
+            {
+              "label": "720p · 5s (+4s 输入视频)",
+              "facts": {
+                "resolution": "720p",
+                "tokens": 194400,
+                "video_input": "video"
+              }
+            }
+          ]
+        },
+        {
+          "models": [
+            "doubao-seedream-5-5-261028"
+          ],
+          "schema": {
+            "images_above_1_5k": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Image generation unit price (above 1.5K)",
+                "zh": "图片生成单价（1.5K 以上）"
+              }
+            },
+            "images_above_2k": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Image generation surcharge unit price (above 2K)",
+                "zh": "图片生成补差单价（2K 以上）"
+              }
+            },
+            "images_up_to_1_5k": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Image generation unit price (1.5K and below)",
+                "zh": "图片生成单价（1.5K 及以下）"
+              }
+            },
+            "input_images": {
+              "type": "number",
+              "unit": "count",
+              "unitLabel": {
+                "en": "image",
+                "fr": "image",
+                "ja": "枚",
+                "ru": "изображение",
+                "vi": "ảnh",
+                "zh": "张",
+                "zh-TW": "張"
+              },
+              "description": {
+                "en": "Input image unit price",
+                "zh": "输入图片单价"
+              }
+            },
+            "layer_decomposition": {
+              "type": "boolean",
+              "description": {
+                "en": "Whether layer decomposition is enabled",
+                "zh": "是否开启图层拆分"
+              }
+            }
+          },
+          "examples": [
+            {
+              "label": "2K · 1 张",
+              "facts": {
+                "images_above_1_5k": 1,
+                "images_above_2k": 0,
+                "images_up_to_1_5k": 0,
+                "input_images": 0,
+                "layer_decomposition": false
+              }
+            },
+            {
+              "label": "1K · 1 张 · 2 张参考图",
+              "facts": {
+                "images_above_1_5k": 0,
+                "images_above_2k": 0,
+                "images_up_to_1_5k": 1,
+                "input_images": 2,
+                "layer_decomposition": false
+              }
+            },
+            {
+              "label": "图层拆分 · 2K 底图 + 4 层 1.5K",
+              "facts": {
+                "images_above_1_5k": 1,
+                "images_above_2k": 0,
+                "images_up_to_1_5k": 4,
+                "input_images": 1,
+                "layer_decomposition": true
+              }
+            },
+            {
+              "label": "2880×2880 · 1 张",
+              "facts": {
+                "images_above_1_5k": 1,
+                "images_above_2k": 1,
+                "images_up_to_1_5k": 0,
+                "input_images": 0,
+                "layer_decomposition": false
+              }
+            }
+          ]
+        },
+        {
+          "models": [
             "doubao-seedream-5-0-pro-260628",
             "doubao-seedream-5-0-flash-260915"
           ],
@@ -2211,6 +2433,9 @@
         "doubao-seedance-2-0-fast-260128",
         "doubao-seedance-2-0-mini-260615",
         "doubao-seedance-2-5-260628",
+        "doubao-seedance-2-5-flash-261115",
+        "doubao-seedance-2-6-261215",
+        "doubao-seedance-2-6-flash-261215",
         "doubao-seedream-5-5-261028",
         "doubao-seedream-5-0-pro-260628",
         "doubao-seedream-5-0-flash-260915",
@@ -2222,8 +2447,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.5.1",
+      "latest": "1.6.0",
       "versions": [
+        {
+          "version": "1.6.0",
+          "path": "plugins/tasks/doubao/1.6.0/plugin.js",
+          "sha256": "73c3c8c1b9bba9d45ef88d5184602f9c602e6becfa988b02d38bd44c91577306",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/doubao/README.md",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/doubao/README.zh-CN.md",
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/doubao/1.6.0/CHANGELOG.md",
+            "sha256": "2c07ae1b8131c1b822a8fe89e236f994b239c3b78bd89d4a62249035cd829df6",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/doubao/1.6.0/CHANGELOG.zh-CN.md",
+                "sha256": "c2c5c2b5772d2e4ed811a2b03704f3d79141e42c3e112f0682b0dc86bf9fd2eb"
+              }
+            }
+          }
+        },
         {
           "version": "1.5.1",
           "path": "plugins/tasks/doubao/1.5.1/plugin.js",
@@ -2232,11 +2484,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2259,11 +2511,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2286,11 +2538,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2313,11 +2565,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2340,11 +2592,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2367,11 +2619,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2394,11 +2646,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           },
@@ -2421,11 +2673,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           }
@@ -2438,11 +2690,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           }
@@ -2455,11 +2707,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/doubao/README.md",
-            "sha256": "b27f87e8853a09c1f86f6869871d83133b126a964ab5051864d11c682ce11134",
+            "sha256": "90b5d71da6da99fdf242ec559c23c1eaf06750db49185fdcef3ecfc329291858",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/doubao/README.zh-CN.md",
-                "sha256": "3e06ca855d77db81e93a29faca7df86ac22f8723a979da851faf441b264b1564"
+                "sha256": "ee0e3b1ccde2e63c894a03a3be1b3cd8ef1712391323a9f7e740ad12d06e1c09"
               }
             }
           }
